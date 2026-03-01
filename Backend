@@ -1,0 +1,30 @@
+# Hospital Management System Backend
+
+This is the **backend** of the Hospital Management System (HMS), built using **Python (Flask)**.  
+It provides APIs for managing patients, doctors, appointments, billing, pharmacy, labs, and wards.
+
+---
+
+## Features
+
+- RESTful API endpoints for CRUD operations:
+  - Users
+  - Patients
+  - Doctors
+  - Appointments
+  - Billing
+  - Pharmacy
+  - Labs
+  - Wards
+- Connects to **SQL Server** using `pyodbc`.
+- Async API compatible with frontend via `fetch`.
+
+---
+
+## Project Structure
+backend/
+├── app.py # Flask entry point
+├── routes.py # API route definitions
+├── db.py # SQL Server connection and CRUD functions
+├── test_connection.py # Test database connectivity
+├── requirements.txt # Python dependencies

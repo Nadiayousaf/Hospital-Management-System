@@ -1,0 +1,83 @@
+<input type="text" id="searchPatients" placeholder="Search Patients...">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Appointments | MediCare HMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>MediCare HMS</h2>
+
+        <a href="dashboard.html"><div class="menu-item">Dashboard</div></a>
+        <a href="patients.html"><div class="menu-item">Patients</div></a>
+        <a href="doctors.html"><div class="menu-item">Doctors</div></a>
+        <a href="appointments.html"><div class="menu-item active">Appointments</div></a>
+        <a href="pharmacy.html"><div class="menu-item">Pharmacy</div></a>
+        <a href="billing.html"><div class="menu-item">Billing</div></a>
+        <a href="labs.html"><div class="menu-item">Lab Tests</div></a>
+        <a href="wards.html"><div class="menu-item">Wards</div></a>
+
+        <p class="sidebar-footer">Admin User</p>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <h1>Appointments</h1>
+        <p style="color:gray;">Manage all hospital appointments</p>
+
+        <button class="add-btn" onclick="openAppointmentForm()">+ Add Appointment</button>
+
+        <div class="table-box">
+            <h2>Appointments List</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="appointmentsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- ADD APPOINTMENT POPUP -->
+<div id="appointmentForm" class="popup">
+    <div class="popup-content">
+        <h2>Add Appointment</h2>
+
+        <input id="a_patient" placeholder="Patient Name">
+        <input id="a_doctor" placeholder="Doctor Name">
+        <input id="a_date" type="date" placeholder="Date">
+        <input id="a_time" type="time" placeholder="Time">
+        <select id="a_status">
+            <option value="">Status</option>
+            <option>Scheduled</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+        </select>
+
+        <button onclick="saveAppointment()">Save</button>
+        <button class="close-btn" onclick="closeAppointmentForm()">Close</button>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

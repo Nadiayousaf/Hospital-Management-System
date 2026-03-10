@@ -1,0 +1,72 @@
+<input type="text" id="searchPatients" placeholder="Search Patients...">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Doctors | MediCare HMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>MediCare HMS</h2>
+
+        <a href="dashboard.html"><div class="menu-item">Dashboard</div></a>
+        <a href="patients.html"><div class="menu-item">Patients</div></a>
+        <a href="doctors.html"><div class="menu-item active">Doctors</div></a>
+        <a href="appointments.html"><div class="menu-item">Appointments</div></a>
+        <a href="pharmacy.html"><div class="menu-item">Pharmacy</div></a>
+        <a href="billing.html"><div class="menu-item">Billing</div></a>
+        <a href="labs.html"><div class="menu-item">Lab Tests</div></a>
+        <a href="wards.html"><div class="menu-item">Wards</div></a>
+
+        <p class="sidebar-footer">Admin User</p>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <h1>Doctors</h1>
+        <p style="color:gray;">Manage all hospital doctors</p>
+
+        <button class="add-btn" onclick="openDoctorForm()">+ Add Doctor</button>
+
+        <div class="table-box">
+            <h2>Doctors List</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th><th>Specialization</th><th>Email</th><th>Phone</th><th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="doctorsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- ADD DOCTOR POPUP -->
+<div id="doctorForm" class="popup">
+    <div class="popup-content">
+        <h2>Add Doctor</h2>
+
+        <input id="d_name" placeholder="Doctor Name">
+        <input id="d_special" placeholder="Specialization (e.g. Cardiologist)">
+        <input id="d_email" placeholder="Email">
+        <input id="d_phone" placeholder="Phone">
+
+        <button onclick="saveDoctor()">Save</button>
+        <button class="close-btn" onclick="closeDoctorForm()">Close</button>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

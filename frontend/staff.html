@@ -1,0 +1,61 @@
+<input type="text" id="searchPatients" placeholder="Search Patients...">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Staff</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Staff</h1>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="patients.html">Patients</a>
+<a href="appointments.html">Appointments</a>
+<a href="billing.html">Billing</a>
+</nav>
+
+<form id="staffForm">
+<input type="text" id="name" placeholder="Name" required>
+<input type="text" id="role" placeholder="Role" required>
+<input type="text" id="contact" placeholder="Contact" required>
+<button type="submit">Add Staff</button>
+</form>
+
+<table>
+<thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Contact</th></tr></thead>
+<tbody id="staffList"></tbody>
+</table>
+
+<script src="script.js"></script>
+<script>
+const form = document.getElementById('staffForm');
+const staffList = document.getElementById('staffList');
+
+async function loadStaff() {
+    const staff = await getData('staff');
+    staffList.innerHTML = '';
+    staff.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td>`;
+        staffList.appendChild(tr);
+    });
+}
+
+form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {
+        name: document.getElementById('name').value,
+        role: document.getElementById('role').value,
+        contact: document.getElementById('contact').value
+    };
+    await postData('staff', data);
+    form.reset();
+    loadStaff();
+});
+
+loadStaff();
+</script>
+</body>
+</html>
